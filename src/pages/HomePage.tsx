@@ -1,8 +1,7 @@
-import React, { useEffect, useState, Component, ErrorInfo, ReactNode } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { Activity, Database, Train, ChevronDown, Mail, Github, Linkedin, ArrowRight, ExternalLink, Terminal, Link as LinkIcon, X, Sun, Moon, Cloud, Download, Languages } from 'lucide-react';
 import { SiPython, SiCplusplus, SiPytorch, SiTensorflow, SiScikitlearn, SiSqlite, SiInfluxdb, SiGrafana, SiDocker, SiGit, SiLabview, SiKaggle } from 'react-icons/si';
-import { Link } from 'react-router-dom';
 import { t, Lang } from '../translations';
 
 import Aurora from '../components/Aurora';
@@ -11,6 +10,7 @@ import LogoLoop from '../components/LogoLoop';
 import CardNav from '../components/CardNav';
 import Chatbot from '../components/Chatbot';
 import RotatingText from '../components/RotatingText';
+import TextLoop from '../components/TextLoop';
 
 import cafLogo from '../assets/logos/caf.png';
 import ratpLogo from '../assets/logos/ratp.jpg';
@@ -160,34 +160,6 @@ const SectionHeading = ({ title, subtitle, number, isDark = true }: { title: str
   </div>
 );
 
-class ErrorBoundary extends Component<{children: ReactNode}, {hasError: boolean, error: Error | null}> {
-  constructor(props: {children: ReactNode}) {
-    super(props);
-    this.state = { hasError: false, error: null };
-  }
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error };
-  }
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("ErrorBoundary caught an error", error, errorInfo);
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="flex flex-col items-center justify-center min-h-screen text-red-500 bg-black p-8 text-center pt-24 z-50 relative">
-          <h1 className="text-2xl font-bold mb-4">Something went wrong in the Creative View.</h1>
-          <pre className="text-sm p-4 bg-zinc-900 rounded-lg max-w-4xl overflow-auto text-left">
-            {this.state.error?.toString()}
-            <br />
-            {this.state.error?.stack}
-          </pre>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
 // --- Main App ---
 
 export default function HomePage({ isDark, toggleTheme, lang, toggleLang }: { isDark: boolean, toggleTheme: () => void, lang: Lang, toggleLang: () => void }) {
@@ -255,19 +227,10 @@ export default function HomePage({ isDark, toggleTheme, lang, toggleLang }: { is
           buttonBgColor={isDark ? "#80276C" : "#80276C"}
           buttonTextColor={isDark ? "#fff" : "#fff"}
           ease="power3.out"
-          className="w-full max-w-7xl backdrop-blur-xl"
+          className="w-full max-w-7xl"
         />
 
         <div className="absolute right-8 top-4 flex gap-4 items-center">
-          <Link
-            to="/creative"
-            className={`px-4 py-2 rounded-full transition-colors backdrop-blur-md opacity-90 font-medium
-              ${isDark ? 'bg-[#80276C]/30 hover:bg-[#80276C]/50 text-[#d4a5c8] border border-[#80276C]/40' : 'bg-[#80276C]/10 hover:bg-[#80276C]/20 text-[#80276C] border border-[#80276C]/20 shadow-sm'}
-            `}
-            aria-label="Toggle view"
-          >
-            {t('creativeLink', lang)}
-          </Link>
           <button
             onClick={toggleLang}
             className={`px-3 py-2 rounded-full transition-colors backdrop-blur-md font-bold text-xs flex items-center gap-1.5
@@ -723,6 +686,44 @@ export default function HomePage({ isDark, toggleTheme, lang, toggleLang }: { is
                 </form>
               </div>
 
+            </div>
+          </div>
+
+          {/* Decorative TextLoop Ribbon at the end of the website */}
+          <div className="mt-16 md:mt-24 w-full overflow-hidden relative select-none">
+            {/* Ambient background glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[220px] bg-[#80276C]/20 rounded-full blur-[110px] pointer-events-none" />
+
+            {/* Edge fades to blend into background */}
+            <div className={`absolute inset-y-0 left-0 w-16 md:w-36 z-10 pointer-events-none bg-gradient-to-r ${isDark ? 'from-zinc-950 to-transparent' : 'from-zinc-50 to-transparent'}`} />
+            <div className={`absolute inset-y-0 right-0 w-16 md:w-36 z-10 pointer-events-none bg-gradient-to-l ${isDark ? 'from-zinc-950 to-transparent' : 'from-zinc-50 to-transparent'}`} />
+
+            <div 
+              className="w-full max-w-[1400px] mx-auto px-2 sm:px-4 cursor-pointer"
+              onClick={() => {
+                const el = document.getElementById('contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              title="Contact"
+            >
+              <TextLoop
+                text={t('contactTitle', lang)}
+                shape="wave"
+                speed={85}
+                direction="forward"
+                separator="✦"
+                curviness={85}
+                fontSize={46}
+                fontWeight={800}
+                letterSpacing={3}
+                uppercase
+                color="#ffffff"
+                ribbon
+                ribbonColor={isDark ? "#80276C" : "#9b297b"}
+                ribbonWidth={86}
+                pauseOnHover
+                className="drop-shadow-[0_12px_32px_rgba(128,39,108,0.4)]"
+              />
             </div>
           </div>
         </section>

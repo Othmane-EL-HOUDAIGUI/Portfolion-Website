@@ -114,9 +114,6 @@ const translations = {
 
   // Footer
   footer: { fr: "Construit avec précision.", en: "Built with precision." },
-
-  // Creative link
-  creativeLink: { fr: "Créations ✨", en: "Creations ✨" },
 } as const;
 
 export type TranslationKey = keyof typeof translations;
