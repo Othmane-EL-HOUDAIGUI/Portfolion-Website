@@ -10,7 +10,6 @@ import LogoLoop from '../components/LogoLoop';
 import CardNav from '../components/CardNav';
 import Chatbot from '../components/Chatbot';
 import RotatingText from '../components/RotatingText';
-import TextLoop from '../components/TextLoop';
 
 import cafLogo from '../assets/logos/caf.png';
 import ratpLogo from '../assets/logos/ratp.jpg';
@@ -686,44 +685,6 @@ export default function HomePage({ isDark, toggleTheme, lang, toggleLang }: { is
                 </form>
               </div>
 
-            </div>
-          </div>
-
-          {/* Decorative TextLoop Ribbon at the end of the website */}
-          <div className="mt-16 md:mt-24 w-full overflow-hidden relative select-none">
-            {/* Ambient background glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[220px] bg-[#80276C]/20 rounded-full blur-[110px] pointer-events-none" />
-
-            {/* Edge fades to blend into background */}
-            <div className={`absolute inset-y-0 left-0 w-16 md:w-36 z-10 pointer-events-none bg-gradient-to-r ${isDark ? 'from-zinc-950 to-transparent' : 'from-zinc-50 to-transparent'}`} />
-            <div className={`absolute inset-y-0 right-0 w-16 md:w-36 z-10 pointer-events-none bg-gradient-to-l ${isDark ? 'from-zinc-950 to-transparent' : 'from-zinc-50 to-transparent'}`} />
-
-            <div 
-              className="w-full max-w-[1400px] mx-auto px-2 sm:px-4 cursor-pointer"
-              onClick={() => {
-                const el = document.getElementById('contact');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              title="Contact"
-            >
-              <TextLoop
-                text={t('contactTitle', lang)}
-                shape="wave"
-                speed={85}
-                direction="forward"
-                separator="✦"
-                curviness={85}
-                fontSize={46}
-                fontWeight={800}
-                letterSpacing={3}
-                uppercase
-                color="#ffffff"
-                ribbon
-                ribbonColor={isDark ? "#80276C" : "#9b297b"}
-                ribbonWidth={86}
-                pauseOnHover
-                className="drop-shadow-[0_12px_32px_rgba(128,39,108,0.4)]"
-              />
             </div>
           </div>
         </section>
